@@ -12,6 +12,13 @@
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
@@ -29,23 +36,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000018423774928" />
-      <entry key="MS500" value="1.0741875639531813" />
-      <entry key="S2" value="1.8550177671673471" />
-      <entry key="S5" value="2.7349778559563465" />
-      <entry key="S10" value="3.263458235248318" />
-      <entry key="S30" value="3.783439984012372" />
-      <entry key="S60" value="4.098515074028667" />
-      <entry key="M2" value="4.417809843309708" />
-      <entry key="M5" value="4.722473563302947" />
-      <entry key="M10" value="4.852320395936893" />
-      <entry key="M15" value="4.8994387374051875" />
-      <entry key="M30" value="4.948631659527443" />
-      <entry key="H1" value="4.974037410631743" />
-      <entry key="H2" value="4.98694827203519" />
-      <entry key="H4" value="4.993456423052491" />
-      <entry key="D1" value="4.998906934775341" />
-      <entry key="W1" value="4.999843787241282" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000000162" />
+      <entry key="S2" value="1.0003741780537123" />
+      <entry key="S5" value="1.0586804599115025" />
+      <entry key="S10" value="1.3938416774674365" />
+      <entry key="S30" value="3.1993836034907295" />
+      <entry key="S60" value="5.887102243941247" />
+      <entry key="M2" value="10.047079933415661" />
+      <entry key="M5" value="15.818173243281365" />
+      <entry key="M10" value="18.927604549788118" />
+      <entry key="M15" value="20.162737074697123" />
+      <entry key="M30" value="21.515792804940563" />
+      <entry key="H1" value="22.240614157922963" />
+      <entry key="H2" value="22.615869717552304" />
+      <entry key="H4" value="22.806810541252897" />
+      <entry key="D1" value="22.96764431249203" />
+      <entry key="W1" value="22.995373886213528" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -67,23 +74,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9659381085441873" />
-      <entry key="MS500" value="1.066729856123743" />
-      <entry key="S2" value="1.850977546740753" />
-      <entry key="S5" value="2.7322580108952517" />
-      <entry key="S10" value="3.261762659522971" />
-      <entry key="S30" value="3.7823174973436773" />
-      <entry key="S60" value="4.097202860357042" />
-      <entry key="M2" value="4.416643550465815" />
-      <entry key="M5" value="4.721793493790359" />
-      <entry key="M10" value="4.851933335326481" />
-      <entry key="M15" value="4.899169211991023" />
-      <entry key="M30" value="4.948490874371091" />
-      <entry key="H1" value="4.973965457826236" />
-      <entry key="H2" value="4.986911898556591" />
-      <entry key="H4" value="4.993438136154572" />
-      <entry key="D1" value="4.998903872972015" />
-      <entry key="W1" value="4.999843349497272" />
+      <entry key="MS100" value="0.26609254561333995" />
+      <entry key="MS500" value="0.7673730480004437" />
+      <entry key="S2" value="0.9360990639490614" />
+      <entry key="S5" value="1.0189084080827515" />
+      <entry key="S10" value="1.342615229117944" />
+      <entry key="S30" value="3.1330088072823035" />
+      <entry key="S60" value="5.809292696617237" />
+      <entry key="M2" value="9.97327734792415" />
+      <entry key="M5" value="15.7714387091119" />
+      <entry key="M10" value="18.90003758455715" />
+      <entry key="M15" value="20.143292324998335" />
+      <entry key="M30" value="21.505499254899522" />
+      <entry key="H1" value="22.235317039831273" />
+      <entry key="H2" value="22.613182586035144" />
+      <entry key="H4" value="22.805457206237573" />
+      <entry key="D1" value="22.967417388975722" />
+      <entry key="W1" value="22.995341434931888" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -95,22 +102,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.Sample.executor": "Run",
+    "Python.main.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "master",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -129,6 +137,8 @@
       <workItem from="1795146623361" duration="115000" />
       <workItem from="1795147155277" duration="349000" />
       <workItem from="1795857709553" duration="1305000" />
+      <workItem from="1796011067738" duration="180000" />
+      <workItem from="1796012104027" duration="1884000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -138,7 +148,31 @@
       <option name="project" value="LOCAL" />
       <updated>1795088186713</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Initial commit">
+      <option name="closed" value="true" />
+      <created>1796011228664</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796011228664</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Initial commit">
+      <option name="closed" value="true" />
+      <created>1796011238476</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796011238476</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Initial commit">
+      <option name="closed" value="true" />
+      <created>1796012964706</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796012964706</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -148,17 +182,8 @@
     <MESSAGE value="Initial commit" />
     <option name="LAST_COMMIT_MESSAGE" value="Initial commit" />
   </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/main.py</url>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
-  </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/StudentDashBoard$main.coverage" NAME="main Coverage Results" MODIFIED="1795088064810" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/StudentDashBoard$main.coverage" NAME="main Coverage Results" MODIFIED="1796012837511" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/StudentDashBoard$Sample.coverage" NAME="Sample Coverage Results" MODIFIED="1796013129828" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
