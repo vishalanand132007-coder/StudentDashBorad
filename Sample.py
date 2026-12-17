@@ -1,7 +1,9 @@
 from dataclasses import dataclass, asdict
 from datetime import datetime
 import csv
-import js
+import json
+import pandas as pd
+
 
 # File names
 JSON_FILE = "students.json"
@@ -29,7 +31,14 @@ def get_hours(subject):
 
     while True:
         try:
-            hours = float(input(f"Enter study hours for {subject}: "))
+            value = input(
+                f"Enter study hours for {subject} (Press Enter to skip): "
+            ).strip()
+
+            if value == "":
+                return None
+
+            hours = float(value)
 
             if hours < 0:
                 print("Hours cannot be negative.")
@@ -44,7 +53,12 @@ def get_hours(subject):
 def get_date():
 
     while True:
-        study_date = input("Enter Date (DD-MM-YYYY): ")
+        study_date = input(
+            "Enter Date (DD-MM-YYYY) (Press Enter to skip): "
+        ).strip()
+
+        if study_date == "":
+            return None
 
         try:
             datetime.strptime(study_date, "%d-%m-%Y")
@@ -119,17 +133,17 @@ def add_student(students):
         print("Student ID cannot be empty.")
         return
 
-    # Check duplicate ID
     for student in students:
         if student.student_id == student_id:
             print("Student ID already exists!")
             return
 
-    name = input("Enter Student Name: ").strip()
+    name = input(
+        "Enter Student Name (Press Enter to skip): "
+    ).strip()
 
-    if not name:
-        print("Student name cannot be empty.")
-        return
+    if name == "":
+        name = None
 
     while True:
         try:
@@ -147,21 +161,35 @@ def add_student(students):
 
     for i in range(n):
 
-        subject = input(f"Enter Subject {i + 1}: ").strip()
+        subject = input(
+            f"Enter Subject {i + 1}: "
+        ).strip()
 
         while not subject or subject in subjects:
             print("Subject name cannot be empty or duplicated.")
-            subject = input(f"Enter Subject {i + 1}: ").strip()
+            subject = input(
+                f"Enter Subject {i + 1}: "
+            ).strip()
 
         subjects[subject] = get_hours(subject)
 
     study_date = get_date()
 
-    total = sum(subjects.values())
+    # Calculate total and average
+    if all(value is not None for value in subjects.values()):
 
-    average = calculate_average(total, len(subjects))
+        total = sum(subjects.values())
 
-    status = get_status(total)
+        average = calculate_average(
+            total, len(subjects)
+        )
+
+        status = get_status(total)
+
+    else:
+        total = None
+        average = None
+        status = None
 
     student = Student(
         student_id,
@@ -241,16 +269,28 @@ def update_student(students):
             for subject in student.subjects:
                 student.subjects[subject] = get_hours(subject)
 
-            student.total_hours = sum(student.subjects.values())
-
-            student.average_hours = calculate_average(
-                student.total_hours,
-                len(student.subjects)
-            )
-
-            student.status = get_status(student.total_hours)
-
             student.study_date = get_date()
+
+            if all(value is not None
+                   for value in student.subjects.values()):
+
+                student.total_hours = sum(
+                    student.subjects.values()
+                )
+
+                student.average_hours = calculate_average(
+                    student.total_hours,
+                    len(student.subjects)
+                )
+
+                student.status = get_status(
+                    student.total_hours
+                )
+
+            else:
+                student.total_hours = None
+                student.average_hours = None
+                student.status = None
 
             save_json(students)
 
@@ -258,7 +298,6 @@ def update_student(students):
             return
 
     print("Student record not found.")
-
 
 # Function to delete student
 def delete_student(students):
@@ -286,27 +325,36 @@ def class_summary(students):
         print("No student records available.")
         return
 
-    total_students = len(students)
+    valid_students = [
+        student for student in students
+        if student.total_hours is not None
+    ]
 
-    total_hours = sum(student.total_hours for student in students)
+    print("\n--- CLASS SUMMARY ---")
+    print("Total Students:", len(students))
 
-    average_hours = total_hours / total_students
+    if not valid_students:
+        print("No complete study-hour records available.")
+        return
+
+    total_hours = sum(
+        student.total_hours for student in valid_students
+    )
+
+    average_hours = total_hours / len(valid_students)
 
     highest_student = max(
-        students,
+        valid_students,
         key=lambda student: student.total_hours
     )
 
-    print("\n--- CLASS SUMMARY ---")
-
-    print("Total Students:", total_students)
+    print("Students with complete hours:", len(valid_students))
     print("Total Study Hours:", total_hours)
     print("Class Average:", round(average_hours, 2))
 
     print("\nHighest Study Hours Student:")
     print("Name:", highest_student.name)
     print("Hours:", highest_student.total_hours)
-
 
 # Function to display good students
 def good_students(students):
@@ -394,6 +442,31 @@ def view_csv_dataset():
         print("Error reading CSV file:", error)
 
 
+# Function to identify and remove duplicate records
+def remove_duplicates():
+    try:
+        df = pd.read_csv(CSV_FILE)
+        print("\n--- DUPLICATE RECORD ANALYSIS ---")
+        # Find duplicate Student IDs
+        duplicates = df[df.duplicated(subset=["Student_ID"])]
+        print("\nDuplicate Records:")
+        print(duplicates)
+        # Count duplicate records
+        print("\nTotal Duplicate Records:",
+              len(duplicates))
+        # Remove duplicate Student IDs
+        cleaned_df = df.drop_duplicates(
+            subset=["Student_ID"],
+            keep="first"
+        )
+        print("\n--- CLEANED DATASET ---")
+        print(cleaned_df)
+        print("\nRecords after removing duplicates:",
+              len(cleaned_df))
+    except FileNotFoundError:
+        print("CSV file not found. Export dataset first.")
+
+
 # Function to read and display JSON using Pandas
 def view_json_dataset():
 
@@ -440,8 +513,8 @@ def main():
         print("8. Export Student Dataset to CSV")
         print("9. View CSV Dataset using Pandas")
         print("10. View JSON Dataset using Pandas")
-        print("11. Exit")
-
+        print("11. Remove Duplicate Records")
+        print("12. Exit")
         choice = input("\nEnter your choice: ").strip()
 
         if choice == "1":
@@ -474,12 +547,16 @@ def main():
         elif choice == "10":
             view_json_dataset()
 
+
         elif choice == "11":
+            remove_duplicates()
+
+        elif choice == "12":
             print("\nThank you for using StudentDashBoard!")
             break
 
         else:
-            print("Invalid choice! Please select 1 to 11.")
+            print("Invalid choice! Please select 1 to 12.")
 
 
 # Program execution
